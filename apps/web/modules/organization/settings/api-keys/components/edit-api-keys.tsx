@@ -93,7 +93,8 @@ export const EditAPIKeys = ({
       setIsDeleteKeyModalOpen(false);
       setIsLoading(false);
     } else {
-      toast.error(t("workspace.api_keys.unable_to_delete_api_key"));
+      const errorMessage = getFormattedErrorMessage(deleteApiKeyResponse);
+      toast.error(errorMessage || t("workspace.api_keys.unable_to_delete_api_key"));
       setIsDeleteKeyModalOpen(false);
       setIsLoading(false);
     }
